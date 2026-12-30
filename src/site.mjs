@@ -1,10 +1,23 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { profile, selected, inProgress, experience, education, certificates } from './content.mjs';
+import { profile, selected, inProgress, experience, education, certificates, surprises } from './content.mjs';
 
 const brand = `<svg aria-hidden="true" viewBox="0 0 26 24" fill="currentColor" shape-rendering="crispEdges">
   <path fill-rule="evenodd" d="M4 0h4v4H4zm14 0h4v4h-4zM8 4h10v3h4v3h4v8h-4v-3h-2v5h-3v-3H9v3H6v-5H4v3H0v-8h4V7h4zm0 6v3h3v-3zm7 0v3h3v-3zM2 20h4v3H2zm18 0h4v3h-4z"/>
 </svg>`;
+const arcadeButton = `<svg width="52" height="36" viewBox="0 0 26 18" shape-rendering="crispEdges" aria-hidden="true">
+  <path fill="#898e91" d="M3 8h20v1h2v1h1v3h-1v1h-1v1h-2v1h-1v1h-3v1H8v-1H5v-1H3v-1H2v-1H1v-1H0v-3h1V9h2Z"/>
+  <path fill="#babdc0" d="M4 7h18v1h3v1h1v3h-1v1h-1v1h-2v1h-2v1h-4v1h-6v-1H6v-1H4v-1H2v-1H1v-1H0V9h1V8h3Z"/>
+  <path fill="#e3e5e5" d="M2 13h2v1H2zm2 1h2v1H4zm3 1h3v1H7zm5 1h5v1h-5zm6-1h3v1h-3zm4-2h2v1h-2z"/>
+  <path fill="#861014" d="M2 6h22v5h-1v1h-1v1h-2v1h-3v1H9v-1H6v-1H4v-1H3v-1H2Z"/>
+  <path fill="#b20e13" d="M2 6h22v4h-1v1h-1v1h-2v1h-3v1H9v-1H6v-1H4v-1H3v-1H2Z"/>
+  <g class="button-cap">
+    <path fill="#da2011" d="M9 0h8v1h3v1h2v1h1v1h1v3h-1v1h-1v1h-2v1h-3v1H9v-1H6V9H4V8H3V7H2V4h1V3h1V2h2V1h3Z"/>
+    <path fill="#f3412c" d="M2 6h1v1H2zm1 1h1v1H3zm1 1h2v1H4zm2 1h3v1H6zm3 1h8v1H9zm11-2h2v1h-2zm3-2h1v1h-1z"/>
+    <path fill="#ff8274" d="M11 10h2v1h-2zm3 0h3v1h-3zm3-1h3v1h-3zm4-1h1v1h-1zm1-1h1v1h-1z"/>
+  </g>
+</svg>`;
+
 const icons = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   moon: '<path d="M20.5 14a9 9 0 0 1-10.6-11A9.2 9.2 0 1 0 20.5 14Z"/>',
@@ -157,17 +170,27 @@ function contact() {
       <span role="status"></span>
     </div>
     <div class="footer-links">
-      <a class="brand" href="#work">${brand} tolgaea.me</a>
+      <div class="signature">
+        <a class="brand" href="#work">${brand} tolgaea.me</a>
+        <button type="button" class="surprise-button" aria-label="Show a random image" hidden>${arcadeButton}</button>
+      </div>
       <a class="inline-link" href="${profile.github}" ${external}>GitHub ${icon('external')}</a>
       <a class="inline-link" href="${profile.linkedin}" ${external}>LinkedIn ${icon('external')}</a>
       <a class="back" href="#work" aria-label="Back to top">${icon('up')}</a>
     </div>
+    <template id="surprise-images">
+      ${surprises.map((alt, i) => `<img src="${file('surprises/' + (i + 1))}" alt="${text(alt)}">`).join('')}
+    </template>
+    <div class="surprises" aria-live="polite" aria-relevant="additions"></div>
   </footer>`;
 }
 
+function versioned(path) {
+  const contents = readFileSync(new URL(path, import.meta.url));
+  return path + '?v=' + createHash('sha256').update(contents).digest('hex').slice(0, 12);
+}
+
 export function renderPage() {
-  const css = readFileSync(new URL('./styles/main.css', import.meta.url));
-  const cssVersion = createHash('sha256').update(css).digest('hex').slice(0, 12);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -177,9 +200,9 @@ export function renderPage() {
   <meta name="description" content="Explore Tolga Eren Akdemir’s games and marine simulation work, from an autonomous vessel simulator in Godot to prototypes in Unreal Engine and Unity.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles/main.css?v=${cssVersion}">
+  <link rel="stylesheet" href="${versioned('styles/main.css')}">
   <script src="scripts/theme.js"></script>
-  <script defer src="scripts/site.js"></script>
+  <script defer src="${versioned('scripts/site.js')}"></script>
   <script defer src="scripts/gallery.js"></script>
 </head>
 <body>

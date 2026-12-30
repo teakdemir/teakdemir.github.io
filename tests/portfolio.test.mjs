@@ -46,6 +46,17 @@ test('all local links and screenshots exist in the static export', () => {
   assert.equal(new Set(wave.shots.map(([name]) => name)).size, 4);
 });
 
+test('the footer keeps its home link separate from the surprise button and loads pictures on demand', () => {
+  const html = renderPage();
+  assert.match(html, /scripts\/site\.js\?v=[a-f0-9]{12}/);
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+  assert.match(footer, /tolgaea\.me<\/a>\s*<button[^>]*class="surprise-button"[^>]*aria-label="Show a random image"/);
+  const template = footer.match(/<template id="surprise-images">([\s\S]*?)<\/template>/)[1];
+  const pictures = [...template.matchAll(/src="images\/surprises\/(\d+)\.webp" alt="[^"]+"/g)];
+  assert.deepEqual(pictures.map(match => Number(match[1])), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.doesNotMatch(html.replace(template, ''), /images\/surprises\//);
+});
+
 test('Pages serves the portfolio under its existing URL and keeps old bookmarks working', () => {
   const files = build({ pages: true });
   const base = 'https://teakdemir.github.io/tolgaea.me/';

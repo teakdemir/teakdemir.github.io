@@ -94,4 +94,42 @@
       copy.classList.remove('copied');
     }, 2600);
   });
+
+  const button = document.querySelector('.surprise-button');
+  const layer = document.querySelector('.surprises');
+  const pictures = [...document.getElementById('surprise-images').content.children];
+  let previous;
+
+  button.addEventListener('click', () => {
+    const choices = pictures.filter(picture => picture !== previous);
+    previous = choices[Math.floor(Math.random() * choices.length)];
+    const image = previous.cloneNode();
+    image.hidden = true;
+    image.onerror = () => image.remove();
+    image.onload = () => {
+      // Keep the whole picture above the button, even in a short viewport.
+      const width = layer.clientWidth;
+      const height = button.getBoundingClientRect().top - layer.getBoundingClientRect().top;
+      if (height < 64 || height > layer.clientHeight) return image.remove();
+      const size = Math.min(132, width * .285, height * .55);
+      const margin = size / 2 + 14;
+      const room = height - 2 * margin;
+      const rise = Math.min(40, room);
+      image.style.maxWidth = image.style.maxHeight = size + 'px';
+      image.style.left = margin + Math.random() * (width - 2 * margin) + 'px';
+      image.style.top = margin + rise + Math.random() * (room - rise) + 'px';
+      image.style.setProperty('--rise', -rise + 'px');
+      image.style.setProperty('--tilt', Math.random() * 18 - 9 + 'deg');
+      image.hidden = false;
+      setTimeout(() => image.remove(), 2100);
+    };
+    if (layer.childElementCount >= 18) layer.firstElementChild.remove();
+    layer.append(image);
+    if (!motion.matches) {
+      button.querySelector('.button-cap').animate([
+        { transform: 'translateY(2px)' }, { transform: 'translateY(0)' }
+      ], { duration: 140, easing: 'steps(2)' });
+    }
+  });
+  button.hidden = false;
 })();

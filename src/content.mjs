@@ -5,6 +5,20 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/tolga-eren-akdemir-1b9021266/',
 };
 
+// In the same order as the numbered images from the original portfolio.
+export const surprises = [
+  'A man posing beside a presentation board.',
+  'A man in glasses looking up at the camera in a bathroom.',
+  'A black-and-white close-up of a bearded man under a showerhead.',
+  'A man on the beach in a towel, captioned “YOK”.',
+  'A rotating spit of chicken döner.',
+  'A cartoon sloth wearing a racing cap.',
+  'Cartoon characters with a yellow umbrella.',
+  'Four silhouettes in a red-lit corridor.',
+  'A cartoon Ottoman soldier with a sword and a mustache.',
+  'A man making a face at a press conference.',
+];
+
 // Screenshot paths are relative to public/images. The first shot is the cover.
 export const selected = [
   {
