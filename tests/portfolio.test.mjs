@@ -22,6 +22,9 @@ test('all local links and screenshots exist in the static export', () => {
   const files = build();
   const html = readFileSync(files.get('/index.html'), 'utf8');
   assert.equal(html, renderPage());
+  assert.match(html, /<h1 id="name">Tolga Eren Akdemir<\/h1>/);
+  assert.match(html, /<h2 id="about-title">Hi, I’m Tolga<svg/);
+  assert.match(html, /styles\/main\.css\?v=[a-f0-9]{12}/);
   const paths = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(match => match[1])
     .filter(p => !p.startsWith('https:') && !p.startsWith('mailto:'));
   for (const game of [...selected, ...inProgress]) {
@@ -32,8 +35,9 @@ test('all local links and screenshots exist in the static export', () => {
     }
   }
   for (const path of paths) {
-    assert.ok(files.has('/' + path), path);
-    assert.ok(statSync(files.get('/' + path)).size > 0, path);
+    const pathname = new URL(path, 'https://example.org/').pathname;
+    assert.ok(files.has(pathname), path);
+    assert.ok(statSync(files.get(pathname)).size > 0, path);
   }
   assert.ok(files.has('/images/ben-pixel-thumb.webp'));
   assert.ok(files.has('/images/tolga-pixel.webp'));

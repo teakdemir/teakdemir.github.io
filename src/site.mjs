@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { profile, selected, inProgress, experience, education, certificates } from './content.mjs';
 
 const brand = `<svg aria-hidden="true" viewBox="0 0 26 24" fill="currentColor" shape-rendering="crispEdges">
@@ -97,7 +99,7 @@ function about() {
     <div class="bio">
       <img class="portrait" src="images/tolga-pixel.webp" srcset="images/ben-pixel-thumb.webp 288w, images/tolga-pixel.webp 768w"
         sizes="(max-width: 620px) 24vw, 380px" loading="lazy" alt="Pixel art portrait of Tolga Eren Akdemir" width="768" height="1024">
-      <h2 id="about-title">Hi, I’m Tolga.${brand}</h2>
+      <h2 id="about-title">Hi, I’m Tolga${brand}</h2>
       <div class="story">
         <p>I’m a game developer and simulation engineer based in Ankara, Türkiye. I build games in <strong>Godot</strong>, <strong>Unreal Engine</strong> and <strong>Unity</strong>.</p>
         ${selected.map((game, i) => `<p data-story="${game.id}" ${i ? 'hidden' : ''}><strong>${text(game.title)}.</strong> ${text(game.contribution)}</p>`).join('')}
@@ -164,6 +166,8 @@ function contact() {
 }
 
 export function renderPage() {
+  const css = readFileSync(new URL('./styles/main.css', import.meta.url));
+  const cssVersion = createHash('sha256').update(css).digest('hex').slice(0, 12);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -173,7 +177,7 @@ export function renderPage() {
   <meta name="description" content="Explore Tolga Eren Akdemir’s games and marine simulation work, from an autonomous vessel simulator in Godot to prototypes in Unreal Engine and Unity.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/main.css?v=${cssVersion}">
   <script src="scripts/theme.js"></script>
   <script defer src="scripts/site.js"></script>
   <script defer src="scripts/gallery.js"></script>
