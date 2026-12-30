@@ -1,0 +1,9 @@
+/node_modules/
+/dist/
+/_site/
+/.agents/skills/impeccable/
+/.impeccable/review/
+/.impeccable/config.local.json
+*.log
+Thumbs.db
+.DS_Store
