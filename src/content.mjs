@@ -71,7 +71,7 @@ export const inProgress = [
   {
     id: 'saha-vs',
     title: 'Saha VS',
-    description: 'Race for possession under the stadium lights, line up your shot and try to beat the keeper.',
+    description: 'I’m developing this football game with a friend. Race for possession, line up your shot and try to beat the keeper.',
     shots: [
       ['saha-vs/duel', 'Two players battle for the ball under the stadium floodlights.'],
       ['saha-vs/goal', 'The keeper dives for a shot from the blue team’s number ten.'],

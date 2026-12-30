@@ -111,7 +111,6 @@ nav a:hover, nav a[aria-current] {
 /* Project selection */
 .intro { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: clamp(30px, 2.85vw, 42px); }
 .intro h1 { font-size: clamp(2.5rem, 6.12vw, 5.25rem); line-height: 1; font-weight: 750; }
-.intro h1::after { content: ""; display: inline-block; width: .13em; height: .13em; margin-left: .065em; background: var(--green); }
 .intro p { flex: none; color: var(--green); font: clamp(1.38rem, 2.3vw, 2.15rem)/.95 var(--pixel); text-align: right; }
 .intro span { display: block; }
 .showcase { scroll-margin-top: 14px; background: var(--night); }
