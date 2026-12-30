@@ -12,7 +12,7 @@ export const selected = [
     title: 'O.R.H.U.N',
     engine: 'Godot',
     genre: 'Marine simulation',
-    description: 'I turned real nautical charts into a 3D simulator where engineers can test autonomous vessels before sea trials.',
+    description: 'The simulator automatically turns every S-57 nautical chart you upload into a 3D map for testing autonomous vessels.',
     contribution: 'I used Python and GDAL to read S-57 charts, then rebuilt the coastline in Godot. The simulated vessel sends lidar data to ROS 2 and steers using the commands it gets back.',
     action: 'View screenshots',
     shots: [
