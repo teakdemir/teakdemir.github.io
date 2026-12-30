@@ -1,27 +1,23 @@
-# Site
-# tolgaea.me
-# https://teakdemir.github.io/
+# Tolga Eren Akdemir
 
-A personal portfolio website for my game projects.
-Got some help from claude.ai
-I'm not a full stack web dev bro
+[Game development and simulation portfolio](https://teakdemir.github.io/tolgaea.me/)
 
-## 🎮 Features
- **Dark/Light Mode** - Toggle between themes
-- **Responsive Design** - Works on desktop and mobile
-- **Portfolio Sections**:
-  - About & Resume
-  - Game Projects (Current, Completed, Future)
-  - Contact Information
+The site uses Node.js 20 or newer and has no package dependencies. GitHub Actions runs Node.js 24.
 
-## 🛠️ Tech Stack
+## Local preview
 
-- **HTML5** - Structure
-- **CSS3** - Styling with custom retro theme
-- **JavaScript** - Interactive features
+Run `node server.mjs` and open [the preview](http://127.0.0.1:4173/). Use `npm run dev` to rebuild on changes, then refresh the browser.
 
-## 🎯 About
+- `node --test` checks project data, assets, URLs and preview routes.
+- `node build.mjs` builds a portable copy in `dist/`. You can open `dist/index.html` directly.
+- `node build.mjs --pages` builds the GitHub Pages layout in `_site/`, including the root redirect and links from the former site.
 
-This website showcases my game development journey (for now), featuring completed projects, current work, and future plans in indie game development.
+## Editing
 
-Built with love by an indie game developer 🎮❤️
+Update projects, work experience and certifications in `src/content.mjs`. The first entry in `selected` opens by default. Each gallery uses paths relative to `public/images/`, without the WebP extension. For projects in progress, the smaller preview is named after the project ID.
+
+`src/site.mjs` renders the markup. Styles and interactions live in `src/styles/` and `src/scripts/`. Font licenses are in `public/fonts/`.
+
+## Publishing
+
+The workflow tests and builds both `portfolio-v2` and `main`. Only `main` publishes the generated `_site/` directory to GitHub Pages. The [legacy branch](https://github.com/teakdemir/teakdemir.github.io/tree/legacy) preserves the previous site.
