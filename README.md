@@ -1,23 +1,22 @@
-# Tolga Eren Akdemir
+# tolgaea.me
+## [https://teakdemir.github.io/](https://teakdemir.github.io/)
 
-[Game development and simulation portfolio](https://teakdemir.github.io/tolgaea.me/)
+I’m Tolga, a game developer and simulation engineer based in Ankara, Türkiye. This is where I share the games I’ve made, the prototypes I’m working on and the marine simulator I built in Godot.
 
-The site uses Node.js 20 or newer and has no package dependencies. GitHub Actions runs Node.js 24.
+- [Selected work](https://teakdemir.github.io/tolgaea.me/#work) — O.R.H.U.N, Rageful Sorrow, Legacy Chronicles and Project Bitler
+- [In progress](https://teakdemir.github.io/tolgaea.me/#in-progress) — Endless Wave, Saha VS, Darkest Woods and ASHLINE
+- [About me](https://teakdemir.github.io/tolgaea.me/#about) · [Résumé](https://teakdemir.github.io/tolgaea.me/#resume) · [Contact](https://teakdemir.github.io/tolgaea.me/#contact)
 
-## Local preview
+<details>
+<summary>Running the site locally</summary>
 
-Run `node server.mjs` and open [the preview](http://127.0.0.1:4173/). Use `npm run dev` to rebuild on changes, then refresh the browser.
+With Node.js 20 or newer, run `node server.mjs` and open [localhost:4173](http://127.0.0.1:4173/). No packages to install.
 
-- `node --test` checks project data, assets, URLs and preview routes.
-- `node build.mjs` builds a portable copy in `dist/`. You can open `dist/index.html` directly.
-- `node build.mjs --pages` builds the GitHub Pages layout in `_site/`, including the root redirect and links from the former site.
+- `npm run dev` rebuilds on changes. Refresh the browser to see them.
+- `node --test` checks links, assets and preview routes.
+- `node build.mjs` creates a portable copy in `dist/`.
+- `node build.mjs --pages` builds the GitHub Pages site in `_site/`.
 
-## Editing
+Project details and résumé entries live in `src/content.mjs`. GitHub Actions publishes `main`. The [legacy branch](https://github.com/teakdemir/teakdemir.github.io/tree/legacy) preserves the original site.
 
-Update projects, work experience and certifications in `src/content.mjs`. The first entry in `selected` opens by default. Each gallery uses paths relative to `public/images/`, without the WebP extension. For projects in progress, the smaller preview is named after the project ID.
-
-`src/site.mjs` renders the markup. Styles and interactions live in `src/styles/` and `src/scripts/`. Font licenses are in `public/fonts/`.
-
-## Publishing
-
-The workflow tests and builds both `portfolio-v2` and `main`. Only `main` publishes the generated `_site/` directory to GitHub Pages. The [legacy branch](https://github.com/teakdemir/teakdemir.github.io/tree/legacy) preserves the previous site.
+</details>
