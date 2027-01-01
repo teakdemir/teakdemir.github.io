@@ -98,9 +98,10 @@ export const inProgress = [
     title: 'Darkest Woods',
     description: 'Search the forest by flashlight, collect firewood and keep the cabin warm through the night.',
     shots: [
-      ['darkest-woods/cabin', 'A lantern lights the entrance to Cabin 07 in the forest.'],
-      ['darkest-woods/trail', 'A flashlight reveals firewood on a dark forest trail.'],
-      ['darkest-woods/stove', 'A glowing stove, radio and lantern inside the cabin.'],
+      ['darkest-woods/cabin', 'A red rope leads to the lantern-lit porch of Cabin 07 in a snowstorm.'],
+      ['darkest-woods/trail', 'The player holds a stone axe among snow-covered pines.'],
+      ['darkest-woods/inventory', 'An open inventory notebook shows the equipped stone axe, supplies, warmth and health.'],
+      ['darkest-woods/stove', 'A stove glows beside a desk with a radio and lantern as snow blows past the window.'],
     ],
   },
   {
